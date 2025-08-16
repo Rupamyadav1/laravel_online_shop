@@ -8,29 +8,32 @@
                     <div class="flex-grow-1">
                         <h4 class="header-title">Product</h4>
                     </div>
-                    @if(session('success'))
-    <div class="alert alert-success alert-dismissible fade show" role="alert">
-        {{ session('success') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-@endif
+                    @if (session('success'))
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            {{ session('success') }}
+                        </div>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+
+                    @endif
 
 
                     <div class="d-flex flex-wrap flex-lg-nowrap gap-2">
                         <div class="flex-shrink-0 d-flex align-items-center gap-2">
                             <form method="get">
                                 <div class="position-relative">
-                                    <input type="text" value="{{ Request::get('keyword') }}" class="form-control ps-4" placeholder="Search Here..." name="keyword">
+                                    <input type="text" value="{{ Request::get('keyword') }}" class="form-control ps-4"
+                                        placeholder="Search Here..." name="keyword">
 
                                 </div>
                             </form>
 
                             <div>
-                                <button class="btn btn-primary" onclick="window.location.href='{{ route('products.index') }}' ">Reset</button>
+                                <button class="btn btn-primary"
+                                    onclick="window.location.href='{{ route('products.index') }}' ">Reset</button>
                             </div>
                         </div>
-                        <a href="{{ route('products.create') }}" class="btn btn-primary"><i
-                                class="ri-add-line me-1"></i>Add Products</a>
+                        <a href="{{ route('products.create') }}" class="btn btn-primary"><i class="ri-add-line me-1"></i>Add
+                            Products</a>
                     </div><!-- end d-flex -->
                 </div>
 
@@ -57,50 +60,46 @@
 
                         <tbody>
                             @if (!empty($products))
-                                    @foreach ($products as $product)
-                                            @if ($product->status == 1)
+                                @foreach ($products as $product)
+                                    @if ($product->status == 1)
+                                        @php
+                                            $productImage = $product->product_images->first();
+                                        @endphp
+                                        <tr>
 
-                                            @php
-                                                $productImage=$product->product_images->first();
-                                            @endphp
-
-
-
-
-                                                    <tr>
-
-                                                        <td><span class="text-muted fw-semibold">{{$i++}}</span></td>
-                                                        @if(!empty($productImage))
-                                                        <td><img src="{{ asset('uploads/product/small/'.$productImage->image) }}"  style="width:100px; height:100px;"></td>
-                                                        @else
-                                                        <td>no image</td>
-                                                            
-                                                        @endif
-                                                         <td><span class="fs-15 text-muted">{{$product->title}}</span></td>
-                                                        <td><span class="fs-15 text-muted">{{$product->price}}</span></td>
-                                                        <td><span class="fs-15 text-muted">{{$product->qty}}</span></td>
-                                                        <td><span class="fs-15 text-muted">{{$product->sku}}</span></td>
-                                                        <td>
-                                                            <span class="badge bg-success-subtle text-success fs-12 p-1">Confirmed</span>
-                                                        </td>
-
-                                                        
-                                                        <td class="pe-3">
-                                                            <div class="hstack gap-1 justify-content-end">
-                                                                
-                                                                <a href="{{ route('products.edit',$product->id) }}"
-                                                                    class="btn btn-soft-success btn-icon btn-sm rounded-circle"> <i
-                                                                        class="ri-edit-box-line fs-16"></i></a>
-                                                                <a  onclick="deleteProduct({{ $product->id }})"
-                                                                    class="btn btn-soft-danger btn-icon btn-sm rounded-circle"> <i
-                                                                        class="ri-delete-bin-line"></i></a>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
+                                            <td><span class="text-muted fw-semibold">{{ $i++ }}</span></td>
+                                            @if (!empty($productImage))
+                                                <td><img src="{{ asset('uploads/product/large/' . $productImage->image) }}"
+                                                        style="width:100px; height:100px;"></td>
+                                            @else
+                                                <td>no image</td>
                                             @endif
-                                    @endforeach
-                            @endif
+                                            <td><span class="fs-15 text-muted">{{ $product->title }}</span></td>
+                                            <td><span class="fs-15 text-muted">{{ $product->price }}</span></td>
+                                            <td><span class="fs-15 text-muted">{{ $product->qty }}</span></td>
+                                            <td><span class="fs-15 text-muted">{{ $product->sku }}</span></td>
+                                            <td>
+                                                <span
+                                                    class="badge bg-success-subtle text-success fs-12 p-1">Confirmed</span>
+                                            </td>
+
+
+                                            <td class="pe-3">
+                                                <div class="hstack gap-1 justify-content-end">
+
+                                                    <a href="{{ route('products.edit', $product->id) }}"
+                                                        class="btn btn-soft-success btn-icon btn-sm rounded-circle"> <i
+                                                            class="ri-edit-box-line fs-16"></i></a>
+                                                    <a onclick="deleteProduct({{ $product->id }})"
+                                                        class="btn btn-soft-danger btn-icon btn-sm rounded-circle"> <i
+                                                            class="ri-delete-bin-line"></i></a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                        </tbody>
+                        @endif
+                        @endforeach
+                        @endif
                     </table><!-- end table -->
                     {{ $products->links() }}
                 </div>
@@ -113,12 +112,10 @@
 @endsection
 
 @section('customJS')
-   <script>
-
-
-    function deleteProduct(id) {
-        var url = "{{ route('products.delete', 'ID') }}"; // 'ID' is just a placeholder
-        var newUrl = url.replace("ID", id); // Replace placeholder with actual ID
+    <script>
+        function deleteProduct(id) {
+            var url = "{{ route('products.delete', 'ID') }}";
+            var newUrl = url.replace("ID", id);
             Swal.fire({
                 title: "Are you sure?",
                 text: "You won't be able to revert this!",
@@ -130,17 +127,17 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     $.ajax({
-                        url:newUrl,
+                        url: newUrl,
                         type: 'get',
                         data: {
-                            product_id :id,
+                            product_id: id,
                             _token: '{{ csrf_token() }}',
                         },
                         success: function(response) {
                             if (response.status === true) {
-                                
+
                                 Swal.fire("Deleted!", response.message, "success");
-                                window.location.href="{{ route('products.index') }}"
+                                window.location.href = "{{ route('products.index') }}"
                             } else {
                                 Swal.fire("Error!", response.message, "error");
                             }
@@ -152,8 +149,4 @@
                 }
             });
         }
-    
-    
-    
-    
     </script>

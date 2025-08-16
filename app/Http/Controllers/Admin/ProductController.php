@@ -16,7 +16,6 @@ use Intervention\Image\ImageManager;
 use Intervention\Image\Drivers\Gd\Driver;
 use Illuminate\Support\Facades\File;
 
-
 class ProductController extends Controller
 {
     public function index()
@@ -27,8 +26,6 @@ class ProductController extends Controller
         if (!empty(request()->get('keyword'))) {
             $products = $products->where('title', 'like', '%' . request()->get('keyword') . '%');
         }
-
-
 
         $data['products'] = $products;
         return view('admin.product.index', $data);
@@ -79,24 +76,15 @@ class ProductController extends Controller
             $product->qty = $request->qty;
             $product->save();
 
-
-
             if (!empty($request->image_Array)) {
                 foreach ($request->image_Array as $temp_image_id) {
                     $tempImgInfo = TempImage::find($temp_image_id);
-
                     $extArray = explode('.', $tempImgInfo->image);
-
-
-
                     $ext = last($extArray);
-
-
                     $ProductImage = new ProductImage;
                     $ProductImage->product_id = $product->id;
                     $ProductImage->image = 'NULL';
                     $ProductImage->save();
-
                     $imageName = $product->id . '-' . $ProductImage->id . '-' . time() . '.' . $ext;
                     $ProductImage->image = $imageName;
                     $ProductImage->save();

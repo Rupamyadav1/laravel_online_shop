@@ -20,18 +20,12 @@ function getCategory()
 }
 function getProductImage($productId)
 {
-    $productImage = $productImage = ProductImage::where('product_id', $productId)->first();
+    $productImage = ProductImage::where('product_id', $productId)->first();
     return $productImage;
 }
 
 function orderEmail($orderId){
     $order = Order::where('id', $orderId)->with('items')->first();
-
-    // if (!$order || !$order->email) {
-    //     // Log or handle the error gracefully
-    //     \Log::error("Order not found or missing email for order ID: {$orderId}");
-    //     return;
-    // }
 
     $mailData = [
         'subject' => 'Thanks for your order',

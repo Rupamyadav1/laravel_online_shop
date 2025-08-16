@@ -99,18 +99,7 @@ const dropzone = new Dropzone("#image", {
     success: function(file, response) {
 
        $("#image_id").val(response.image_id);
-        // var html = `<div class="card" id="image-row-${response.image_id}" style="width: 18rem;">
-        //                     <input type="hidden" name="image_Array[]" value="${response.image_id}">
-
-        // <img src="${response.imagePath}" class="card-img-top" alt="...">
-        // <div class="card-body">
-        
-        // <a href="javascript:void(0)" onclick="deleteImage(${response.image_id})" class="btn btn-danger">Delete</a>
-        // </div>
-        // </div>`;
-        // $('#product-gallery').append(html);
-
-
+       
     },
 
 

@@ -19,11 +19,6 @@
         </div>
     </div>
 
-
-
-
-
-
     <!-- ============================================================== -->
     <!-- Start Page Content here -->
     <!-- ============================================================== -->
@@ -92,7 +87,7 @@
                             <label for="InvoicePaymentMethod" class="form-label">Sub Category:</label>
                             <select class="form-select" id="sub_category" name="sub_category">
                                 <option>Select a sub Category</option>
-                                
+
 
                             </select>
                         </div>
@@ -139,10 +134,6 @@
                 </div>
 
             </div>
-
-
-
-
     </div>
     <div class="card position-relative">
         <div class="card-body">
@@ -194,9 +185,10 @@
                     <div class="col">
                         <div class="mt-2">
                             <label for="related_product">Related Product</label>
-                            <select multiple class="related-product w-100" name="related_products[]" id="related_products">
-                               
-                               
+                            <select multiple class="related-product w-100" name="related_products[]"
+                                id="related_products">
+
+
                             </select>
                             <p></p>
                         </div>
@@ -233,25 +225,17 @@
         </div>
         <!-- end buttons -->
     </div>
-
-
-
     </form>
 
-
     </div>
-
-
-
-
 
 @endsection
 
 @section('customJS')
     <script>
-         $('.related-product').select2({
+        $('.related-product').select2({
             ajax: {
-                url: '{{ route('product.getProducts')}}',
+                url: '{{ route('product.getProducts') }}',
                 dataType: 'json',
                 tags: true,
                 multiple: true,
@@ -281,22 +265,6 @@
 
                     } else {
                         var errors = response['errors'];
-
-                        // if (errors['title']) {
-
-                        //     $("#title").addClass('is-invalid')
-                        //     .siblings('p').addClass('invalid-feedback')
-                        //     .html(errors['title'])
-
-                        // }
-                        // else
-                        // {
-                        //     $("#title").removeClass('is-invalid')
-                        //     .siblings('p').removeClass('invalid-feedback')
-                        //     .html("")
-
-                        // }
-
                         $(".error").removeClass('invalid-feedback').html("");
                         $("input[type='text'],select,input[type='number']").removeClass('is-invalid');
 
@@ -330,20 +298,22 @@
             $.ajax({
                 url: "{{ route('product-subcategory.index') }}",
                 type: 'get',
-                data: {category_id: category_id},
+                data: {
+                    category_id: category_id
+                },
                 dataType: 'json',
                 success: function(response) {
-                 
+
                     $("#sub_category").find("option").not(":first").remove();
                     $.each(response["subCategories"], function(key, item) {
                         $("#sub_category").append(`<option ='${item.id}'>${item.name}
                             </option>`);
                     })
 
-                    
-                        
-                   
-                    
+
+
+
+
 
                 },
                 error: function(jqXHR, exception) {

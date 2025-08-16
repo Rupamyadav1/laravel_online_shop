@@ -96,8 +96,6 @@
                     </table><!-- end table -->
                     {{ $subcategories->links() }}
                 </div>
-
-
             </div> <!-- end card-->
         </div> <!-- end col -->
     </div>

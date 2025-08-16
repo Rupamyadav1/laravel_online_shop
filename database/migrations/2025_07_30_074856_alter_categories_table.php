@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('products', function (Blueprint $table) {
-            $table->foreignId('sub_category_id')->after('category_id')->nullable()->constrained()->onDelete('cascade');
+        Schema::table('categories', function (Blueprint $table) {
+            $table->enum('showHome',['Yes','No'])->default('NO')->after('status');
         });
     }
 
@@ -21,9 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('products', function (Blueprint $table) {
-        $table->dropForeign(['sub_category_id']);
-            $table->dropColumn('sub_category_id');
-            });
+         Schema::table('categories', function (Blueprint $table) {
+            $table->dropColumn('showHome');
+        });
     }
 };
